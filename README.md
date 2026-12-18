@@ -2,6 +2,10 @@
 
 # Kubeport
 
+> **This project is archived. Kubeport now lives in [TunnelBar](https://github.com/kubeli-lab/tunnelbar).**
+> TunnelBar runs the same Kubernetes port-forwards from the menu bar, and imports the Forwards of an existing
+> Kubeport configuration at first launch. Install it with `brew install --cask kubeli-lab/tap/tunnelbar`.
+
 [![Release](https://img.shields.io/github/v/release/deki-lab/Kubeport)](https://github.com/deki-lab/Kubeport/releases/latest)
 [![CI](https://github.com/deki-lab/Kubeport/actions/workflows/ci.yml/badge.svg)](https://github.com/deki-lab/Kubeport/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
