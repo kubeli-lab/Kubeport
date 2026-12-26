@@ -12,13 +12,16 @@ jobs:
   # Keeps a release pull request up to date from the Conventional Commits on main, and creates
   # the tag and the GitHub release when that pull request is merged. It uses the workflow's own
   # token, so the repository setting "Allow GitHub Actions to create and approve pull
-  # requests" must be on. A pull request opened with that token starts no other workflow.
+  # requests" must be on. A pull request opened with that token starts no other workflow, so the
+  # last step starts the checks the release PR needs (workflow_dispatch is the one trigger the
+  # workflow token may fire): the same jobs, so the required checks are reported on the PR.
   release-please:
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
       issues: write
+      actions: write
     outputs:
       release_created: ${{ steps.rp.outputs.release_created }}
       tag_name: ${{ steps.rp.outputs.tag_name }}
@@ -30,6 +33,18 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+      - name: Run the checks on the release PR
+        if: steps.rp.outputs.prs_created == 'true'
+        # The release is not held up if the checks cannot be started: the PR just waits for them.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ fromJSON(steps.rp.outputs.pr).headBranchName }}
+        run: |
+          [[ "$BRANCH" =~ ^release-please--[A-Za-z0-9._/-]+$ ]] || { echo "invalid branch: $BRANCH" >&2; exit 1; }
+          gh workflow run ci.yml --ref "$BRANCH"
+          gh workflow run pr-title.yml --ref "$BRANCH"
 
   build-dmg:
     needs: release-please
