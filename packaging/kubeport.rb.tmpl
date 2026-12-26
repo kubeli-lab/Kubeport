@@ -11,10 +11,12 @@ cask "kubeport" do
 
   app "Kubeport.app"
 
-  uninstall quit: "fr.deki-lab.kubeport"
+  uninstall quit: "fr.kubeli-lab.kubeport"
 
   zap trash: [
     "~/Library/Application Support/Kubeport",
     "~/Library/Application Support/k8s_forwarder",
+    "~/Library/Preferences/fr.deki-lab.kubeport.plist",
+    "~/Library/Preferences/fr.kubeli-lab.kubeport.plist",
   ]
 end
