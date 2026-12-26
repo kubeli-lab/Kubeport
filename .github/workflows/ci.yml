@@ -25,8 +25,7 @@ jobs:
   # Lists the files changed by the PR (or the push) and says which jobs they affect.
   #   rust      on every PR and push that touches the Rust code (Linux, quick)
   #   swift     on every PR and push that touches the app's Swift code: swift-format (Linux)
-  #   release   the release PR only: the app tests on macOS (Apple silicon and Intel),
-  #             each job waiting for an approval in the release-build environment.
+  #   release   the release PR only: the app tests on macOS (Apple silicon and Intel).
   #             Until they pass, the release PR cannot merge.
   # The app is not built on other PRs or on main; the DMG is built once, by the release.
   changes:
@@ -102,11 +101,9 @@ jobs:
   # The release DMG is universal: run the app tests natively on Intel, which executes the
   # x86_64 slice (Swift tests call the Rust core through the FFI). The core's own tests run
   # in the `rust` job.
-  # Waits for an approval: "Review deployments" on the release PR's checks.
   app-intel:
     needs: changes
     if: needs.changes.outputs.release == 'true'
-    environment: release-build
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -123,11 +120,10 @@ jobs:
       - run: swift test --package-path app
 
   # The app tests on Apple silicon: dev profile, no DMG (the release builds it once, after
-  # the merge). Waits for an approval, like app-intel.
+  # the merge).
   app-tests:
     needs: changes
     if: needs.changes.outputs.release == 'true'
-    environment: release-build
     runs-on: macos-15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
