@@ -9,34 +9,25 @@ on:
 permissions: {}
 
 jobs:
-  # Writes with a token of a release-please GitHub App (Contents, Pull requests
-  # and Issues: read and write): variable RELEASE_PLEASE_CLIENT_ID, secret
-  # RELEASE_PLEASE_APP_KEY. The token minted here covers this repository only, but the
-  # key can mint one for every repo the App is installed on: share the secret only with
-  # repos that run release-please and protect their main branch. A PR opened with the
-  # GITHUB_TOKEN starts no workflow, so the release PR would have no checks.
+  # Keeps a release pull request up to date from the Conventional Commits on main, and creates
+  # the tag and the GitHub release when that pull request is merged. It uses the workflow's own
+  # token, so the repository setting "Allow GitHub Actions to create and approve pull
+  # requests" must be on. A pull request opened with that token starts no other workflow.
   release-please:
     runs-on: ubuntu-latest
-    permissions: {}
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     outputs:
       release_created: ${{ steps.rp.outputs.release_created }}
       tag_name: ${{ steps.rp.outputs.tag_name }}
       version: ${{ steps.rp.outputs.version }}
     steps:
-      - id: token
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.RELEASE_PLEASE_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_PLEASE_APP_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-issues: write
       - id: rp
         uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
-          token: ${{ steps.token.outputs.token }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
