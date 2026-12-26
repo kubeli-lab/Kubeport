@@ -6,18 +6,18 @@
 <title>Kubeport: Kubernetes port-forwards in your macOS menu bar</title>
 <meta name="description" content="Kubernetes port-forwards from the macOS menu bar. Set up a Forward once, turn it on with a switch. It follows the pods behind a Service through rollouts and turns itself off when idle.">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://deki-lab.github.io/Kubeport/en/">
-<link rel="alternate" hreflang="en" href="https://deki-lab.github.io/Kubeport/en/">
-<link rel="alternate" hreflang="fr" href="https://deki-lab.github.io/Kubeport/fr/">
-<link rel="alternate" hreflang="x-default" href="https://deki-lab.github.io/Kubeport/en/">
+<link rel="canonical" href="https://kubeli-lab.github.io/Kubeport/en/">
+<link rel="alternate" hreflang="en" href="https://kubeli-lab.github.io/Kubeport/en/">
+<link rel="alternate" hreflang="fr" href="https://kubeli-lab.github.io/Kubeport/fr/">
+<link rel="alternate" hreflang="x-default" href="https://kubeli-lab.github.io/Kubeport/en/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:title" content="Kubeport: Kubernetes port-forwards in your macOS menu bar">
 <meta property="og:description" content="Set up a Forward once, turn it on with a switch. It follows the pods behind a Service through rollouts. Free and open source.">
-<meta property="og:image" content="https://deki-lab.github.io/Kubeport/assets/panel.png">
+<meta property="og:image" content="https://kubeli-lab.github.io/Kubeport/assets/panel.png">
 <meta property="og:image:alt" content="The Kubeport panel with three Active Forwards">
-<meta property="og:url" content="https://deki-lab.github.io/Kubeport/en/">
+<meta property="og:url" content="https://kubeli-lab.github.io/Kubeport/en/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/AppIcon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,11 +39,11 @@
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="#security">Security</a>
-      <a href="https://github.com/deki-lab/Kubeport">GitHub</a>
+      <a href="https://github.com/kubeli-lab/Kubeport">GitHub</a>
     </nav>
     <div class="right">
       <nav class="lang" aria-label="Language"><a href="../en/" data-alt="../en/" lang="en" hreflang="en" aria-label="English" title="English" aria-current="true"><svg class="flag" viewBox="0 0 60 40" width="24" height="16" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="8"/></svg></a><a href="../fr/" data-alt="../fr/" lang="fr" hreflang="fr" aria-label="Français" title="Français"><svg class="flag" viewBox="0 0 60 40" width="24" height="16" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg></a></nav>
-      <a class="button sm" href="https://github.com/deki-lab/Kubeport/releases/latest"><svg class="apple" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download</a>
+      <a class="button sm" href="https://github.com/kubeli-lab/Kubeport/releases/latest"><svg class="apple" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download</a>
     </div>
   </div>
 </header>
@@ -63,9 +63,9 @@
       <h1>Kubernetes <span class="keep">port-forwards</span> <span class="keep">in your menu bar.</span></h1>
       <p class="lede">Set up a Forward once, then switch it on. Aim it at a Service and Kubeport follows the pods: after a rollout or a crash, the next connection to <code>localhost</code> reaches a Ready pod.</p>
       <div class="actions">
-        <a class="button" href="https://github.com/deki-lab/Kubeport/releases/latest"><svg class="apple" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for macOS</a>
+        <a class="button" href="https://github.com/kubeli-lab/Kubeport/releases/latest"><svg class="apple" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for macOS</a>
         <a href="#brew-box">Install with Homebrew</a>
-        <a href="https://github.com/deki-lab/Kubeport">Source on GitHub</a>
+        <a href="https://github.com/kubeli-lab/Kubeport">Source on GitHub</a>
       </div>
       <ul class="checks">
         <li>macOS 14 or later, Apple silicon and Intel</li>
@@ -341,13 +341,13 @@
           <h3>With Homebrew</h3>
           <div class="install" id="brew-box">
             <div class="bar"><span>Terminal</span><button class="copy" type="button" data-copy="brew" aria-label="Copy the Homebrew commands">Copy</button></div>
-<pre id="brew" tabindex="0" aria-label="Homebrew commands">brew tap deki-lab/tap
-brew trust deki-lab/tap
-brew install --cask deki-lab/tap/kubeport</pre>
+<pre id="brew" tabindex="0" aria-label="Homebrew commands">brew tap kubeli-lab/tap
+brew trust kubeli-lab/tap
+brew install --cask kubeli-lab/tap/kubeport</pre>
           </div>
           <p class="note"><code>brew trust</code> is there because Homebrew 7 and later asks you to trust third-party taps.</p>
           <h3 class="again">Or download the app</h3>
-          <p>Download the <code>.dmg</code> from the <a href="https://github.com/deki-lab/Kubeport/releases/latest">latest release</a> and drag Kubeport to Applications. Kubeport needs macOS 14 or later, on an Apple silicon or Intel Mac.</p>
+          <p>Download the <code>.dmg</code> from the <a href="https://github.com/kubeli-lab/Kubeport/releases/latest">latest release</a> and drag Kubeport to Applications. Kubeport needs macOS 14 or later, on an Apple silicon or Intel Mac.</p>
         </div>
         <div id="first-launch">
           <h3>First launch</h3>
@@ -377,7 +377,7 @@ brew install --cask deki-lab/tap/kubeport</pre>
         <div><dt>Loopback only</dt><dd>Forwards listen on 127.0.0.1, and on ::1 when your Mac has IPv6. An Active Forward keeps its port until you turn it off, even while it reconnects, so no other process can take it.</dd></div>
         <div><dt>No leaked secrets</dt><dd>When a kubeconfig auth plugin fails, Kubeport shows its exit status only, never its arguments, environment or output.</dd></div>
       </dl>
-      <p class="note">As with <code>kubectl port-forward</code>, a web page open in your browser can reach forwarded <code>localhost</code> ports through DNS rebinding. <a href="https://github.com/deki-lab/Kubeport#security">Read the security notes</a> to see how to guard a forwarded HTTP service.</p>
+      <p class="note">As with <code>kubectl port-forward</code>, a web page open in your browser can reach forwarded <code>localhost</code> ports through DNS rebinding. <a href="https://github.com/kubeli-lab/Kubeport#security">Read the security notes</a> to see how to guard a forwarded HTTP service.</p>
     </div>
   </section>
   <section id="support">
@@ -386,8 +386,8 @@ brew install --cask deki-lab/tap/kubeport</pre>
       <p class="intro">If Kubeport saves you a few <code>kubectl port-forward</code> restarts, you can help it grow.</p>
       <dl class="facts">
         <div><dt><a href="https://www.buymeacoffee.com/lideke">Buy me a coffee</a></dt><dd>A small tip says thanks and keeps the project going.</dd></div>
-        <div><dt><a href="https://github.com/deki-lab/Kubeport/issues">Report a bug or an idea</a></dt><dd>Open an issue on GitHub. Bugs and ideas are both welcome.</dd></div>
-        <div><dt><a href="https://github.com/deki-lab/Kubeport">Star or contribute on GitHub</a></dt><dd>The code is MIT-licensed. <a href="https://github.com/deki-lab/Kubeport/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> covers building from source, tests and conventions.</dd></div>
+        <div><dt><a href="https://github.com/kubeli-lab/Kubeport/issues">Report a bug or an idea</a></dt><dd>Open an issue on GitHub. Bugs and ideas are both welcome.</dd></div>
+        <div><dt><a href="https://github.com/kubeli-lab/Kubeport">Star or contribute on GitHub</a></dt><dd>The code is MIT-licensed. <a href="https://github.com/kubeli-lab/Kubeport/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> covers building from source, tests and conventions.</dd></div>
       </dl>
     </div>
   </section>
@@ -396,7 +396,7 @@ brew install --cask deki-lab/tap/kubeport</pre>
     <div class="wrap cta-in">
       <h2 id="cta-h">Stop restarting port-forwards.</h2>
       <div class="cta-actions">
-        <a class="button" href="https://github.com/deki-lab/Kubeport/releases/latest"><svg class="apple" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for macOS</a>
+        <a class="button" href="https://github.com/kubeli-lab/Kubeport/releases/latest"><svg class="apple" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for macOS</a>
         <a href="#brew-box">Or install with Homebrew</a>
       </div>
     </div>
@@ -409,11 +409,11 @@ brew install --cask deki-lab/tap/kubeport</pre>
       <p>Kubernetes port-forwards from the macOS menu bar. Free and open source under the MIT license.</p>
     </div>
     <nav class="foot-links" aria-label="Project">
-      <a href="https://github.com/deki-lab/Kubeport/releases">Releases and changelog</a>
-      <a href="https://github.com/deki-lab/Kubeport/issues">Report a bug</a>
-      <a href="https://github.com/deki-lab/Kubeport#security">Security notes</a>
-      <a href="https://github.com/deki-lab/Kubeport/blob/main/LICENSE">MIT license</a>
-      <a href="https://github.com/deki-lab/Kubeport">GitHub</a>
+      <a href="https://github.com/kubeli-lab/Kubeport/releases">Releases and changelog</a>
+      <a href="https://github.com/kubeli-lab/Kubeport/issues">Report a bug</a>
+      <a href="https://github.com/kubeli-lab/Kubeport#security">Security notes</a>
+      <a href="https://github.com/kubeli-lab/Kubeport/blob/main/LICENSE">MIT license</a>
+      <a href="https://github.com/kubeli-lab/Kubeport">GitHub</a>
       <a href="https://www.buymeacoffee.com/lideke">Buy me a coffee</a>
     </nav>
     <nav class="lang full" aria-label="Language"><span aria-current="true" lang="en">English</span><a href="../fr/" data-alt="../fr/" lang="fr" hreflang="fr">Français</a></nav>

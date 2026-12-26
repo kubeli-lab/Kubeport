@@ -2,8 +2,8 @@
 
 # Kubeport
 
-[![Release](https://img.shields.io/github/v/release/deki-lab/Kubeport)](https://github.com/deki-lab/Kubeport/releases/latest)
-[![CI](https://github.com/deki-lab/Kubeport/actions/workflows/ci.yml/badge.svg)](https://github.com/deki-lab/Kubeport/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/kubeli-lab/Kubeport)](https://github.com/kubeli-lab/Kubeport/releases/latest)
+[![CI](https://github.com/kubeli-lab/Kubeport/actions/workflows/ci.yml/badge.svg)](https://github.com/kubeli-lab/Kubeport/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B%20·%20Apple%20silicon%20%26%20Intel-lightgrey)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/lideke)
@@ -32,12 +32,12 @@ Set up a Forward once, turn it on with a switch, and forget about it: Kubeport f
 ## Install
 
 ```sh
-brew tap deki-lab/tap
-brew trust deki-lab/tap   # Homebrew 7+: third-party taps must be trusted
-brew install --cask deki-lab/tap/kubeport
+brew tap kubeli-lab/tap
+brew trust kubeli-lab/tap   # Homebrew 7+: third-party taps must be trusted
+brew install --cask kubeli-lab/tap/kubeport
 ```
 
-Or download the `.dmg` from the [latest release](https://github.com/deki-lab/Kubeport/releases/latest).
+Or download the `.dmg` from the [latest release](https://github.com/kubeli-lab/Kubeport/releases/latest).
 
 Requirements: macOS 14 or later, on an Apple silicon or Intel Mac.
 
@@ -95,13 +95,13 @@ Kubeport opens the same kind of tunnel as `kubectl port-forward`, with the same 
 - **Idle timeout.** A Forward with no connection for an hour turns itself off, so a forgotten one does not keep its port open. Change the default in Settings, or per Forward. A config created by an earlier version keeps "never" until you choose a default.
 - **Auth plugin errors.** When a kubeconfig `exec` plugin fails, Kubeport shows its exit status only, never its arguments, environment or output, which can hold secrets.
 
-Report a vulnerability privately through [GitHub security advisories](https://github.com/deki-lab/Kubeport/security/advisories/new), not in a public issue.
+Report a vulnerability privately through [GitHub security advisories](https://github.com/kubeli-lab/Kubeport/security/advisories/new), not in a public issue.
 
 ## Support
 
 If Kubeport saves you a few `kubectl port-forward` restarts, you can [buy me a coffee](https://www.buymeacoffee.com/lideke).
 
-Bugs and ideas: [open an issue](https://github.com/deki-lab/Kubeport/issues).
+Bugs and ideas: [open an issue](https://github.com/kubeli-lab/Kubeport/issues).
 
 ## Contributing
 
