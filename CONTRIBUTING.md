@@ -59,4 +59,4 @@ cargo run -p kubeport-cli -- --config tests/fixtures/config.toml up whoami
 
 ## Releases
 
-[release-please](https://github.com/googleapis/release-please) opens a release PR from the merged commits. Merging it tags the version, builds the `.dmg`, attaches it to the GitHub release and, when the `HOMEBREW_TAP_ENABLED` variable is `true`, updates the cask in [deki-lab/homebrew-tap](https://github.com/deki-lab/homebrew-tap) (secret `HOMEBREW_TAP_TOKEN`).
+[release-please](https://github.com/googleapis/release-please) opens a release PR from the merged commits. Merging it tags the version, builds the `.dmg`, attaches it to the GitHub release and, when the `HOMEBREW_TAP_ENABLED` variable is `true`, updates the cask in [kubeli-lab/homebrew-tap](https://github.com/kubeli-lab/homebrew-tap) (variable `HOMEBREW_TAP_CLIENT_ID`, secret `HOMEBREW_TAP_APP_KEY`).

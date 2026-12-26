@@ -14,7 +14,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>Kubeport</string>
 	<key>CFBundleIdentifier</key>
-	<string>fr.deki-lab.kubeport</string>
+	<string>fr.kubeli-lab.kubeport</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleExecutable</key>

@@ -96,8 +96,9 @@ jobs:
       - run: swift --version
       - run: git ls-files -z 'app/*.swift' | xargs -0 swift format lint --strict
 
-  # The release DMG is universal: run the core and the app tests natively on Intel,
-  # which executes the x86_64 slice (Swift tests call the Rust core through the FFI).
+  # The release DMG is universal: run the app tests natively on Intel, which executes the
+  # x86_64 slice (Swift tests call the Rust core through the FFI). The core's own tests run
+  # in the `rust` job.
   # Waits for an approval: "Review deployments" on the release PR's checks.
   app-intel:
     needs: changes
@@ -111,7 +112,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
         with:
           toolchain: stable
-      - run: cargo test --all
       # Dev profile: no LTO (minutes on Intel runners); the release builds the release profile.
       - run: ./scripts/build-ffi.sh
         env:
