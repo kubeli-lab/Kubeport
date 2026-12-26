@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/kubeli-lab/Kubeport/security/advisories/new
+    about: Report it privately. Do not open a public issue.
+  - name: Questions and ideas
+    url: https://github.com/kubeli-lab/Kubeport/discussions
+    about: Ask how to do something, or talk about an idea before opening an issue.
+  - name: Website
+    url: https://kubeli-lab.github.io/Kubeport/
+    about: Installation and everyday use.
