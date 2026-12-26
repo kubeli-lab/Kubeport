@@ -8,6 +8,9 @@ on:
     types: [opened, synchronize, reopened, closed]
   push:
     branches: [main]
+  # Started by the release-please job for the release PR: a PR opened with the workflow token
+  # starts no workflow of its own (see release-please.yml).
+  workflow_dispatch:
 
 # One run per PR: a new push, a merge or a close cancels the run in progress.
 # Pushes to main are grouped by commit, so each main commit is still tested.
@@ -42,7 +45,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REF: ${{ github.head_ref || github.ref_name }}
         run: |
           # The release PR (opened by release-please) runs the macOS builds whatever it changes.
           if [[ "$HEAD_REF" == release-please--* ]]; then
