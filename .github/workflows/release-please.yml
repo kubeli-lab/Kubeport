@@ -40,9 +40,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          BRANCH: ${{ fromJSON(steps.rp.outputs.pr).headBranchName }}
         run: |
-          [[ "$BRANCH" =~ ^release-please--[A-Za-z0-9._/-]+$ ]] || { echo "invalid branch: $BRANCH" >&2; exit 1; }
+          # The action's `pr` output is not always set: ask for the open release PR instead.
+          BRANCH="$(gh pr list --state open --base main --json headRefName --jq '.[].headRefName | select(startswith("release-please--"))' | head -n 1)"
+          [[ "$BRANCH" =~ ^release-please--[A-Za-z0-9._/-]+$ ]] || { echo "no release PR branch: '$BRANCH'" >&2; exit 1; }
           gh workflow run ci.yml --ref "$BRANCH"
           gh workflow run pr-title.yml --ref "$BRANCH"
 
