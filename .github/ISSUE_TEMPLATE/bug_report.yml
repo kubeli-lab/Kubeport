@@ -1,0 +1,44 @@
+name: Bug report
+description: Something does not work as the README says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **A security problem is not an issue**: use a
+        [private report](https://github.com/kubeli-lab/Kubeport/security/advisories/new).
+        Remove tokens, kubeconfig content and any cluster or host name you want to keep private from what you paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kubeport version
+      description: The release you installed, for example 0.4.0.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and chip
+      placeholder: macOS 15.2, Apple silicon
+    validations:
+      required: true
+  - type: dropdown
+    id: cluster
+    attributes:
+      label: Where the cluster runs
+      options: [Docker Desktop, minikube or kind, A cloud cluster (EKS, GKE, AKS...), On premises, Not about a cluster]
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or a screenshot
+      description: The error shown on the Forward helps most. Redact anything private.
+      render: text

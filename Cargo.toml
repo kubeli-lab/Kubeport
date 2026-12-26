@@ -8,6 +8,9 @@ members = ["core", "cli", "ffi"]
 version = "0.0.0"
 edition = "2024"
 publish = false
+license = "MIT"
+repository = "https://github.com/kubeli-lab/Kubeport"
+homepage = "https://kubeli-lab.github.io/Kubeport/"
 
 [profile.release]
 # Minimal memory footprint and binary size (ADR-0003).
