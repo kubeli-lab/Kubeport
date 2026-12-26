@@ -96,8 +96,8 @@ jobs:
   homebrew-tap:
     needs: [release-please, build-dmg, upload-dmg]
     # Enabled once the repo is public: repo variable HOMEBREW_TAP_ENABLED=true.
-    # Writes to deki-lab/homebrew-tap as the deki-lab GitHub App installed on that repo only
-    # (Contents: read and write): org variable HOMEBREW_TAP_CLIENT_ID, org secret HOMEBREW_TAP_APP_KEY.
+    # Writes to kubeli-lab/homebrew-tap as the kubeli-lab-homebrew-tap GitHub App installed on that
+    # repo only (Contents: read and write): variable HOMEBREW_TAP_CLIENT_ID, secret HOMEBREW_TAP_APP_KEY.
     if: >-
       needs.release-please.outputs.release_created == 'true' &&
       needs.upload-dmg.result == 'success' &&
@@ -115,12 +115,12 @@ jobs:
         with:
           client-id: ${{ vars.HOMEBREW_TAP_CLIENT_ID }}
           private-key: ${{ secrets.HOMEBREW_TAP_APP_KEY }}
-          owner: deki-lab
+          owner: ${{ github.repository_owner }}
           repositories: homebrew-tap
           permission-contents: write
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: deki-lab/homebrew-tap
+          repository: kubeli-lab/homebrew-tap
           token: ${{ steps.tap-token.outputs.token }}
           path: tap
       - env:
