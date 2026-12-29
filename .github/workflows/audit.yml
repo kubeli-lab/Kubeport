@@ -27,7 +27,7 @@ jobs:
         with:
           persist-credentials: false
       # Prebuilt binary, checksum verified by the action.
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+      - uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
         with:
           tool: cargo-audit@0.22.2
       # The binary itself, not `cargo audit`: a .cargo/config.toml alias cannot replace it.
