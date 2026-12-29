@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/kubeli-lab/Kubeport/compare/v0.4.0...v0.4.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update serde_json to 1.0.157 ([#70](https://github.com/kubeli-lab/Kubeport/issues/70)) ([b3c74fb](https://github.com/kubeli-lab/Kubeport/commit/b3c74fbd68505eb5ce3dfc7a85ed7903963691a7))
+* rename the bundle identifier to fr.kubeli-lab.kubeport ([#67](https://github.com/kubeli-lab/Kubeport/issues/67)) ([6c54fc3](https://github.com/kubeli-lab/Kubeport/commit/6c54fc368243343ee5f9880395b0cebd6bffab63))
+
 ## [0.4.0](https://github.com/deki-lab/Kubeport/compare/v0.3.0...v0.4.0) (2026-11-03)
 
 
